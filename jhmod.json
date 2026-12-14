@@ -2,12 +2,34 @@
   "format": "jhmod-paket",
   "version": 1,
   "id": "spielwerk",
-  "fassung": "0.1.0",
+  "fassung": "0.2.0",
   "abi": 4,
   "titel": "Spielwerk",
-  "beschreibung": "3D-Welten für den Browser starten, bearbeiten und zu Spielen machen. Im Aufbau: diese Fassung zeigt nur ihren Stand.",
-  "werkzeuge": [],
+  "beschreibung": "Spiele und 3D-Welten fürs Web ohne Terminal starten: als ZIP oder Ordner einlesen, öffnen, schließen und von der eigenen KI ändern lassen.",
+  "werkzeuge": [
+    "spiel_liste",
+    "spiel_lesen",
+    "spiel_anlegen",
+    "spiel_einlesen",
+    "spiel_starten",
+    "spiel_halten",
+    "spiel_bearbeiten"
+  ],
   "origins": [],
   "job": { "klasse": "kurz" },
-  "bedarf": { "arbeitsspeicher_mb": 16, "platte_mb": 1, "cpu_kerne": 0, "netz_mb_tag": 0 }
+  "bedarf": { "arbeitsspeicher_mb": 16, "platte_mb": 1, "cpu_kerne": 0, "netz_mb_tag": 0 },
+  "fernbedienung": { "arten": ["text", "knopf", "gruppe", "kachel", "formular"] },
+  "ki": {
+    "wann": "Ein Spiel oder eine 3D-Welt fürs Web auf diesem PC einlesen, starten, schließen oder ändern lassen.",
+    "anleitung": "ki.md",
+    "werkzeuge": [
+      "spiel_liste",
+      "spiel_lesen",
+      "spiel_anlegen",
+      "spiel_einlesen",
+      "spiel_starten",
+      "spiel_halten",
+      "spiel_bearbeiten"
+    ]
+  }
 }
