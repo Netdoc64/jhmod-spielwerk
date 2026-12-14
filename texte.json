@@ -1,0 +1,50 @@
+{
+  "zustand": {
+    "bereit": "bereit",
+    "laeuft": "läuft",
+    "einstiegWaehlen": "Seite wählen",
+    "nichtStartbar": "startet so nicht"
+  },
+  "ton": {
+    "bereit": "ok",
+    "laeuft": "info",
+    "einstiegWaehlen": "warnung",
+    "nichtStartbar": "warnung"
+  },
+  "technik": { "webgpu": "WebGPU", "webgl2": "WebGL 2" },
+  "befund": {
+    "ungebaut": "Hier liegt nur der Quelltext, der fertige Build fehlt. Sieh nach, ob in deiner Lieferung ein Ordner wie „dist“ steckt, und lies den ein. Sonst bitte deine KI über „Mit KI ändern“, die Welt zu bauen.",
+    "ohneEinstieg": "Hier fehlt eine Seite, die man starten kann (index.html). Prüfe, ob du den richtigen Ordner gewählt hast. Deine KI kann über „Mit KI ändern“ eine Seite dazu bauen.",
+    "einstiegWaehlen": "In dieser Welt stecken mehrere Seiten. Wähle unten, welche starten soll. Das wird gemerkt.",
+    "netzZu": "Diese Welt lädt Teile aus dem Internet, hat aber kein Netz. Bleibt sie leer, erlaube ihr das Netz im Launcher auf der Karte „Spiele und Welten“, oder bitte deine KI, die Teile in den Ordner zu legen.",
+    "ohneLizenz": "In der Welt liegt keine Lizenzdatei. Sieh beim Anbieter nach, was du damit darfst. Gib die Welt nicht weiter."
+  },
+  "leise": ["ohneLizenz", "einstiegWaehlen"],
+  "bitte": {
+    "einlesen": {
+      "wartet": "Am PC ist jetzt die Auswahl von Windows offen. Wähle dort die Welt aus.",
+      "liest": "Die Welt wird kopiert und geprüft. Das dauert bei großen Dateien etwas.",
+      "fertig": "„{welt}“ ist da.",
+      "abgebrochen": "Du hast nichts ausgewählt. Es wurde nichts eingelesen.",
+      "fehler": "Das Einlesen hat nicht geklappt. {grund}"
+    },
+    "bearbeiten": {
+      "wartet": "Windows oder dein Handy fragt dich jetzt, ob deine KI an „{welt}“ arbeiten darf. Sag dort Ja oder Nein.",
+      "gestartet": "Deine KI arbeitet an „{welt}“, in einem eigenen Fenster am PC.",
+      "abgelehnt": "Du hast Nein gesagt. Es wurde nichts gestartet.",
+      "unbeantwortet": "Niemand hat die Frage beantwortet. Es wurde nichts gestartet.",
+      "fehler": "Deine KI konnte nicht starten. {grund}"
+    }
+  },
+  "bitteTon": {
+    "wartet": "info",
+    "liest": "info",
+    "fertig": "ok",
+    "gestartet": "ok",
+    "abgebrochen": "gedaempft",
+    "abgelehnt": "gedaempft",
+    "unbeantwortet": "warnung",
+    "fehler": "fehler"
+  },
+  "offen": ["wartet", "liest"]
+}
