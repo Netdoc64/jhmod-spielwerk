@@ -1,0 +1,4 @@
+html, body { margin: 0; height: 100%; overflow: hidden; background: #9fc4d8; }
+canvas { display: block; }
+#tafel { position: fixed; left: 12px; top: 12px; margin: 0; padding: 6px 10px; border-radius: 6px;
+  font: 14px/1.4 system-ui, sans-serif; color: #fff; background: rgb(20 40 50 / .75); }

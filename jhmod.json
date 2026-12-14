@@ -1,0 +1,13 @@
+{
+  "format": "jhmod-paket",
+  "version": 1,
+  "id": "spielwerk",
+  "fassung": "0.1.0",
+  "abi": 4,
+  "titel": "Spielwerk",
+  "beschreibung": "3D-Welten für den Browser starten, bearbeiten und zu Spielen machen. Im Aufbau: diese Fassung zeigt nur ihren Stand.",
+  "werkzeuge": [],
+  "origins": [],
+  "job": { "klasse": "kurz" },
+  "bedarf": { "arbeitsspeicher_mb": 16, "platte_mb": 1, "cpu_kerne": 0, "netz_mb_tag": 0 }
+}
