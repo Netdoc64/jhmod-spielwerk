@@ -3,13 +3,14 @@
 3D-Welten für den Browser starten, gestalten und zu Spielen machen. Ein Modul auf dem
 [JHMOD-SDK](https://github.com/Netdoc64/jhmod-sdk), dazu ein Game Kit für Three.js-Welten, das auch ohne Host läuft.
 
-**Stand: früh.** Das Modul liest Welten ein, startet sie und lässt sie von deiner KI ändern. Game Kit und Gestalten fehlen noch.
+**Stand: früh.** Das Modul liest Welten ein, startet sie und lässt sie von deiner KI ändern. Das Game Kit macht aus einer Welt ein Spiel (Stufe 1). Gestalten fehlt noch.
 
 | Teil | Stand |
 |---|---|
 | Probe „Der Steg“ mit WebGPU und WebGL 2 | da |
 | Welten aus einem Ordner oder ZIP per Klick starten | da, braucht einen Host mit den Werkzeugen `spiel_*` |
-| Game Kit: Spieler, Physik, Regeln, Aufgaben, Dialoge, Speichern | geplant |
+| Game Kit: Spieler, Stöße, Regeln, Aufgaben, Dialoge, Ton, Speichern, dazu Prüfer und Probelauf | da, Stufe 1 |
+| Boot selbst steuern, Gegner und Mitspieler | geplant |
 | Gestalten: Dinge verschieben, Licht und Wetter, Bauen mit KI | geplant |
 
 ## Das Modul benutzen
@@ -20,7 +21,7 @@
 
 Welche Datei dazukommt, ob deine KI arbeiten darf und ob eine Welt ins Internet darf, entscheidest immer du am Host.
 
-## Probe ansehen
+## Beispielspiel spielen
 
 Braucht Node 22 oder neuer, sonst nichts.
 
@@ -28,7 +29,15 @@ Braucht Node 22 oder neuer, sonst nichts.
 node proben/dienen.mjs
 ```
 
-Danach eine der beiden Adressen im Browser öffnen. Das Boot fährt mit W A S D.
+Danach die erste Adresse im Browser öffnen: „Der Steg“, eine kleine Bucht mit einem Boot, das nicht fährt. Die beiden anderen
+Adressen zeigen dieselbe Idee als reine Grafikprobe.
+
+## Ein Spiel bauen
+
+1. `spiele/steg` als Vorlage kopieren, zum Beispiel nach `spiele/meins`.
+2. Regeln, Aufgaben und Dialoge in `spiel.json` ändern, die Welt in `welt.mjs`. Was es gibt, steht in [`kit/FORMAT.md`](kit/FORMAT.md).
+3. `node kit/spiel-pruefen.mjs spiele/meins` nennt Fehler mit Stelle und nächstem Schritt und spielt die Probeläufe.
+4. `node kit/ausgeben.mjs spiele/meins ausgabe/meins` legt einen Ordner zum Hochladen an. Er läuft auch im Modul („Ordner einlesen“).
 
 ## Was hier liegt
 
@@ -36,6 +45,8 @@ Danach eine der beiden Adressen im Browser öffnen. Das Boot fährt mit W A S D.
 |---|---|
 | Modul | [`src/`](src/lib.rs), [`jhmod.json`](jhmod.json), [`ki.md`](ki.md) |
 | Texte, Farben und Hinweise des Moduls | [`texte.json`](texte.json) |
+| Game Kit: Logik, Anzeige, Prüfer, Ausgeben | [`kit/`](kit/FORMAT.md) |
+| Beispielspiel „Der Steg“ | [`spiele/steg/`](spiele/steg/spiel.json) |
 | Probe | [`proben/steg/`](proben/steg/start.mjs) |
 | Kleiner Server, jede Welt mit eigenem Ursprung | [`proben/dienen.mjs`](proben/dienen.mjs) |
 | Fremde Bibliotheken, unverändert | [`fremd/`](fremd/README.md) |
@@ -44,6 +55,7 @@ Danach eine der beiden Adressen im Browser öffnen. Das Boot fährt mit W A S D.
 
 ```
 node --test test/*.test.mjs
+node kit/spiel-pruefen.mjs spiele/steg
 cargo test
 cargo build --release --target wasm32-unknown-unknown
 ```

@@ -1,0 +1,11 @@
+{
+  "format": "spielwerk-probelauf",
+  "version": 1,
+  "hinweis": "Wer hinueberschwimmt, kommt an, aber ohne Schluessel nicht ans Ende. Das Boot bleibt gesperrt.",
+  "schritte": [
+    { "gehe": [0, 13] }, { "gehe": [0, 3] }, { "gehe": "boot" }, { "benutze": true },
+    { "gehe": [-2, 3] }, { "gehe": [-2, -10] }, { "gehe": "truhe" }, { "benutze": true }, { "warte": 1 }
+  ],
+  "erwartet": { "ende": null, "zone": "insel", "aufgaben": { "reden": "offen", "truhe": null }, "inventar": { "schluessel": null } },
+  "hoechstensSekunden": 240
+}

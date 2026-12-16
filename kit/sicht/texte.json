@@ -1,0 +1,13 @@
+{
+  "format": "spielwerk-texte",
+  "version": 1,
+  "hinweis": "Alle Texte der Oberflaeche an einem Ort. Texte eines Spiels stehen in dessen spiel.json.",
+  "aufgaben": "Aufgaben", "inventar": "Dabei", "taste": "E", "weiter": "Weiter (E)", "weiterspielen": "Weiterspielen", "neu": "Neu anfangen", "pause": "Pause",
+  "enden": { "gewonnen": "Geschafft!", "verloren": "Vorbei" },
+  "staende": "Spielstände", "platz": "Platz", "leer": "leer", "speichern": "Speichern", "ueberschreiben": "Überschreiben", "laden": "Laden", "gespeichert": "Gespeichert.",
+  "einstellungen": "Einstellungen", "laut": "Lautstärke", "maus": "Maus und Stick", "kamera": "Kamera",
+  "kameras": { "dritte": "Hinter der Figur", "erste": "Aus den Augen", "fest": "Feste Kamera" },
+  "steuerung": "Gehen: W A S D oder Pfeile. Umsehen: Maus, oder Q und R. Springen: Leertaste. Laufen: Umschalt. Benutzen: E. Kamera: C. Pause: P. Gamepad geht auch.",
+  "benutzen": "Benutzen", "springen": "Springen", "menue": "Menü",
+  "fehler": "Da stimmt etwas nicht:", "startFehler": "Das Spiel startet nicht:"
+}

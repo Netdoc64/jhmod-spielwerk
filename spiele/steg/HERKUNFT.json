@@ -1,0 +1,7 @@
+{
+  "format": "spielwerk-herkunft",
+  "version": 1,
+  "hinweis": "Woher die Inhalte stammen. Jede Datei, die kein eigener Text oder Code ist (Modelle, Bilder, Toene, Schriften), braucht hier eine Zeile unter dateien: {\"datei\", \"von\", \"lizenz\", \"quelle\"}. kit: true markiert gekaufte oder fremde Pakete, die nie im Quelltext weitergegeben werden.",
+  "spiel": { "von": "jhmod-spielwerk", "lizenz": "MIT OR Apache-2.0" },
+  "dateien": []
+}

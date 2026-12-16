@@ -1,0 +1,13 @@
+{
+  "format": "spielwerk-anschluss",
+  "version": 1,
+  "einstieg": "welt.mjs",
+  "rollen": {
+    "boden": { "knoten": ["land"], "stoss": "netz" },
+    "steg": { "knoten": ["bohle_*"], "stoss": "kasten" },
+    "bauten": { "knoten": ["huette", "kiste_*", "floss"], "stoss": "kasten" },
+    "wasser": { "hoehe": 0 },
+    "start": { "punkt": [0, 1.6, 22], "blick": 0 }
+  },
+  "dinge": { "boot": "boot", "ruder": "ruder", "seil": "seil", "laterne": "laterne", "truhe": "truhe", "faehrmann": "faehrmann" }
+}

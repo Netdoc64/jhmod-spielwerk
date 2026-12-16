@@ -15,6 +15,11 @@ Vertrag, gilt der Vertrag. Erfinde keine Felder, Ereignisse, Werkzeuge oder Gren
   eigenständig; fremde Bibliotheken liegen unverändert in `fremd/` mit Fassung und Lizenz.
 - Spiellogik und Zeichnen bleiben getrennt: Logik muss ohne Grafik in Node testbar sein.
 - Zusätzlich zu den Prüfungen unten: `node --test test/*.test.mjs`.
+- **Ein Spiel bauen oder ändern** (`spiele/<name>`): erst `kit/FORMAT.md` lesen. Regeln, Aufgaben und Texte sind Daten in
+  `spiel.json`; Code nur für die Welt in `welt.mjs`. Nach jeder Änderung `node kit/spiel-pruefen.mjs spiele/<name>`, und für jeden
+  neuen Weg durch das Spiel einen Probelauf. Im Browser hilft `window.__spiel` (nur in der Entwicklungsfassung).
+- **Das Kit ändern** (`kit/`): `kit/logik` kennt weder Fenster noch Uhr noch Zufall, Zahlen stehen in `kit/grenzen.json`. Ein neuer
+  Baustein kommt nur, wenn ein echtes Spiel ihn braucht.
 
 ## Was ein Modul ist
 

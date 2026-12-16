@@ -1,0 +1,14 @@
+{
+  "format": "spielwerk-grenzen",
+  "version": 1,
+  "hinweis": "Zahlen des Game Kits. Nichts davon steht im Code. takt: Schritte je Sekunde; die Logik rechnet immer gleich grosse Schritte, die Anzeige gleicht dazwischen aus, und nachholenMax Schritte holt ein Bild hoechstens auf (danach steht die Zeit kurz, statt zu rasen). spieler: Vorgaben, wenn spiel.json nichts nennt (Meter, Sekunden); steigung ist die Hoehe je Meter, die er noch geht, stufe die Kante, die er ohne Sprung nimmt. raster: Weite und groesste Zahl der Stuetzstellen, in die der Boden einer Welt umgerechnet wird. regeln.ketteMax: so viele Ereignisse darf eins nach sich ziehen. dateien: was der Pruefer noch annimmt, in Bytes. probelauf: wie nah die Probe an ein Ziel heran muss und wann sie als festgefahren gilt.",
+  "takt": 60,
+  "nachholenMax": 6,
+  "spieler": { "hoehe": 1.75, "radius": 0.35, "tempo": 3.6, "laufTempo": 6, "schwimmTempo": 2, "sprung": 5.2, "schwerkraft": 14, "stufe": 0.4, "steigung": 1.1, "eintauchen": 1.25, "reichweite": 2 },
+  "raster": { "weite": 0.5, "zellenMax": 400000 },
+  "regeln": { "ketteMax": 64 },
+  "speicher": { "plaetze": 3, "selbstSekunden": 20 },
+  "dialog": { "zeichenJeSekunde": 16, "mindestSekunden": 2 },
+  "probelauf": { "angekommen": 0.35, "festSekunden": 3, "hoechstensSekunden": 600 },
+  "dateien": { "einzeln": 26214400, "zusammen": 209715200, "jsonMax": 2097152 }
+}

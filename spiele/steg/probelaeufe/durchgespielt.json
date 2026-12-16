@@ -1,0 +1,21 @@
+{
+  "format": "spielwerk-probelauf",
+  "version": 1,
+  "hinweis": "Einmal ganz durch: reden, hinter die Huette, auf die Kisten springen, zum Floss schwimmen, uebersetzen, Truhe auf.",
+  "schritte": [
+    { "gehe": [1, 15.5] }, { "gehe": "faehrmann" }, { "benutze": true }, { "weiter": true }, { "waehle": 1 }, { "weiter": true },
+    { "benutze": true }, { "weiter": true }, { "waehle": 0 },
+    { "gehe": [-6, 22.8] }, { "gehe": "ruder", "laeuft": true }, { "benutze": true },
+    { "gehe": [-6, 22.8] }, { "gehe": [5, 19] }, { "gehe": [7.5, 17] }, { "halte": { "vor": 1, "springt": true, "blick": -1.5707963 }, "sekunden": 0.6 }, { "warte": 0.5 }, { "gehe": "seil" }, { "benutze": true },
+    { "gehe": [5, 12] }, { "gehe": [-6, 11] }, { "gehe": "laterne" }, { "benutze": true },
+    { "gehe": [-5, 12] }, { "gehe": [1, 15.5] }, { "gehe": "faehrmann" }, { "benutze": true }, { "weiter": true },
+    { "gehe": [0, 13] }, { "gehe": [0, 3] }, { "gehe": "boot" }, { "benutze": true }, { "warte": 0, "bis": "ankunft" },
+    { "warte": 0.5 }, { "gehe": "truhe" }, { "benutze": true }
+  ],
+  "erwartet": {
+    "ende": "gewonnen",
+    "aufgaben": { "reden": "erledigt", "teile": "erledigt", "bringen": "erledigt", "ueberfahrt": "erledigt", "truhe": "erledigt" },
+    "inventar": { "schluessel": 1, "ruder": 0 }
+  },
+  "hoechstensSekunden": 240
+}
