@@ -1,0 +1,17 @@
+{
+  "format": "spielwerk-belegung",
+  "version": 1,
+  "hinweis": "Welche Taste, welcher Knopf was tut. tasten: Namen aus KeyboardEvent.code (die Stelle auf der Tastatur, gleich auf jeder Sprache). gamepad: Nummern der Standardbelegung. totzone: so weit darf ein Stick von selbst wandern. maus: Bogenmass je Bildpunkt; nick: so weit schaut man hoechstens hoch und runter.",
+  "tasten": {
+    "vor": ["KeyW", "ArrowUp"], "zurueck": ["KeyS", "ArrowDown"], "links": ["KeyA", "ArrowLeft"], "rechts": ["KeyD", "ArrowRight"],
+    "springt": ["Space"], "laeuft": ["ShiftLeft", "ShiftRight"], "benutzt": ["KeyE", "Enter"], "kamera": ["KeyC"], "menue": ["Escape", "KeyP"],
+    "dreheLinks": ["KeyQ"], "dreheRechts": ["KeyR"]
+  },
+  "gamepad": { "springt": 0, "benutzt": 2, "kamera": 3, "laeuft": 10, "menue": 9 },
+  "totzone": 0.18,
+  "maus": 0.0025,
+  "finger": 0.006,
+  "stick": 2.6,
+  "drehen": 2.2,
+  "nick": 1.2
+}

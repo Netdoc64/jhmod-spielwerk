@@ -55,5 +55,5 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const i = process.argv.indexOf('--port');
   const d = await dienen({ projekte: { steg: fileURLToPath(new URL('..', import.meta.url)) },
     port: i > 0 ? Number(process.argv[i + 1]) : 8123, isoliert: process.argv.includes('--isoliert') ? ['steg'] : [] });
-  console.log(`WebGPU:  ${d.adresse('steg', '/proben/steg/?art=webgpu')}\nWebGL 2: ${d.adresse('steg', '/proben/steg/?art=webgl')}`);
+  console.log(`Spiel:   ${d.adresse('steg', '/spiele/steg/')}\nWebGPU:  ${d.adresse('steg', '/proben/steg/?art=webgpu')}\nWebGL 2: ${d.adresse('steg', '/proben/steg/?art=webgl')}`);
 }

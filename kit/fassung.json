@@ -1,0 +1,1 @@
+{ "format": "spielwerk-fassung", "version": 1, "hinweis": "entwicklung: true schaltet den Pruefzugang ein (window.__spiel). Beim Ausgeben steht hier false, und pruefzugang.mjs liegt nicht bei.", "entwicklung": true }
