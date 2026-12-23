@@ -185,7 +185,7 @@ impl Spielwerk {
             "Du bekommst ein kleines Spiel, das schon läuft. Danach kann deine KI daraus machen, was du willst.",
             Ton::Normal,
         ));
-        let mut titel = feld("titel", "Wie soll sie heißen?", Feldtyp::Text, "".into());
+        let mut titel = feld("titel", "Wie soll sie heißen?", Feldtyp::Text, self.neu_titel.clone().into());
         titel.pflicht = true;
         let mut felder = vec![titel];
         let vorlagen: Vec<(String, String)> = liste(&self.stand, "vorlagen")
@@ -193,7 +193,8 @@ impl Spielwerk {
             .map(|v| (s(v, "id").into(), kurz(s(v, "titel"), TITEL_MAX)))
             .collect();
         if vorlagen.len() > 1 {
-            let mut v = feld("vorlage", "Womit anfangen?", Feldtyp::Auswahl, vorlagen[0].0.clone().into());
+            let gewaehlt = vorlagen.iter().find(|(id, _)| *id == self.neu_vorlage).unwrap_or(&vorlagen[0]).0.clone();
+            let mut v = feld("vorlage", "Womit anfangen?", Feldtyp::Auswahl, gewaehlt.into());
             v.optionen = vorlagen;
             felder.push(v);
         }

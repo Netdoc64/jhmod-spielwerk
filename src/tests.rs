@@ -258,3 +258,32 @@ fn ki_karte_gueltig() {
     let befunde = jhmod_modul::ki::pruefen_json(include_str!("../jhmod.json"), Some(include_bytes!("../ki.md")));
     assert!(befunde.is_empty(), "{befunde:?}");
 }
+
+#[test]
+fn abgewiesenes_anlegen_behaelt_titel_und_vorlage() {
+    let feldwert = |m: &Spielwerk, id: &str| {
+        let v = m.ansicht().wert();
+        let f = v["inhalt"].as_array().unwrap().iter().find(|e| e["art"] == "formular").unwrap()["felder"].clone();
+        f.as_array().unwrap().iter().find(|f| f["id"] == id).unwrap()["wert"].clone()
+    };
+    let mut l = stand(vec![], vec![]);
+    l["vorlagen"] = json!([{ "id": "leer", "titel": "Leere Welt" }, { "id": "steg", "titel": "Der Steg" }]);
+    let (mut m, liste, _) = start(l);
+    druecke(&mut m, "neu");
+    // Ohne Namen bleibt die gewählte Vorlage stehen.
+    sende(&mut m, "anlegen", json!({ "titel": "", "vorlage": "steg" }));
+    assert_eq!(feldwert(&m, "vorlage"), "steg");
+    let liste2 = liste.clone();
+    ersatz::setzen(move |name, _| match name {
+        "spiel_liste" => json!({ "ok": true, "ergebnis": liste2.borrow().clone() }),
+        _ => json!({ "ok": false, "code": "x", "message": "Kein Platz mehr.", "next": "lies" }),
+    });
+    sende(&mut m, "anlegen", json!({ "titel": "Mein Hafen", "vorlage": "steg" }));
+    m.ereignis(Ereignis::Takt);
+    assert!(zeigt(&m, "Kein Platz mehr."));
+    assert_eq!((feldwert(&m, "titel"), feldwert(&m, "vorlage")), (json!("Mein Hafen"), json!("steg")));
+    // Wer neu anfängt, bekommt ein leeres Formular.
+    druecke(&mut m, "zurueck");
+    druecke(&mut m, "neu");
+    assert_eq!((feldwert(&m, "titel"), feldwert(&m, "vorlage")), (json!(""), json!("leer")));
+}
