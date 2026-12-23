@@ -45,6 +45,9 @@ pub struct Spielwerk {
     /// Was im Formular stand, falls der Host es abweist.
     wunsch: String,
     ki: String,
+    /// Dasselbe für das Formular „Neue leere Welt“.
+    neu_titel: String,
+    neu_vorlage: String,
     texte: Texte,
 }
 
@@ -161,7 +164,11 @@ impl Spielwerk {
                 self.bitten("spiel_einlesen", json!({ "art": tat }));
                 self.laden();
             }
-            "neu" => self.ort = Ort::Neu,
+            "neu" => {
+                self.neu_titel.clear();
+                self.neu_vorlage.clear();
+                self.ort = Ort::Neu;
+            }
             "weiter" => self.blatt += 1,
             "vorher" => self.blatt = self.blatt.saturating_sub(1),
             "zurueck" => {
@@ -208,7 +215,11 @@ impl Spielwerk {
         self.meldung = None;
         let wert = |k: &str| werte.get(k).and_then(Value::as_str).unwrap_or_default().trim().to_string();
         match (id, self.ort.clone()) {
-            ("anlegen", Ort::Neu) => self.anlegen(wert("titel"), wert("vorlage")),
+            ("anlegen", Ort::Neu) => {
+                self.neu_titel = wert("titel");
+                self.neu_vorlage = wert("vorlage");
+                self.anlegen(self.neu_titel.clone(), self.neu_vorlage.clone());
+            }
             ("wunsch", Ort::Wunsch(welt)) => {
                 self.wunsch = wert("wunsch");
                 self.ki = wert("ki");
